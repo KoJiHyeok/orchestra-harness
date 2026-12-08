@@ -23,14 +23,13 @@ description: 합의한 목표를 PLAN.md, 폴더 CLAUDE.md, 폴더 뼈대로 옮
    ```
    briefs/     에이전트에게 준 모든 지시 (지우지 않는다)
    research/   근거 자료
-   draft/      회차별 산출물 — 코드 프로젝트면 src/
-   reviews/    검증·심사 결과
-   submit/     최종 제출물 — 제품이면 dist/ 또는 배포 스크립트
-   context/    agreement.md(합의) · decisions.md(결정) · experiments.md(시도와 결과)
+   draft/      만드는 것 — 코드 프로젝트면 src/
+   reviews/    검증 결과
+   context/    agreement.md(합의) · decisions.md(결정)
    ```
-   `HANDOFF.md`는 여기서 만들지 않는다. `handoff`가 만든다.
+   `loop/`(큐·기준·시도와 결과의 기록)는 `orchestra-harness:loop` 스킬이, `HANDOFF.md`는 `handoff`가 만든다. 밖으로 내보낼 것이 있는 프로젝트만 `out/`(제출물·배포물)을 둔다.
 5. git을 확인한다. 리포가 아니면 `git init` 할지 **사용자에게 묻는다.** push는 원격이 있고 사용자가 허락한 경우에만 한다.
-6. 다음 단계 `roles`로 넘어간다. **구조 승인은 역할표까지 붙여 한 번에 받는다.**
+6. 다음 단계 `orchestra-harness:roles`로 넘어간다. **승인은 역할표와 루프 설계까지 붙여 `orchestra-harness:loop`에서 한 번에 받는다.**
 
 ## 점검 모드
 
@@ -39,7 +38,7 @@ description: 합의한 목표를 PLAN.md, 폴더 CLAUDE.md, 폴더 뼈대로 옮
 | 점검 | 볼 것 |
 |---|---|
 | 상태의 신선도 | "현재 상태" 수치를 언제 확인했나. 목표치가 지금 현실(경쟁 상황, 남은 기간)과 맞나 |
-| 죽은 계획 | 이미 버리기로 한 접근이 계획에 살아 있나 (`context/decisions.md`, `experiments.md`와 대조) |
+| 죽은 계획 | 이미 버리기로 한 접근이 계획에 살아 있나 (`context/decisions.md`, `loop/log.md`와 대조) |
 | 문서 간 충돌 | `PLAN.md`의 선언과 기록된 결정이 어긋나는 곳 |
 | 빠진 결정 | 계획을 바꾼 판단인데 기록되지 않은 것 |
 

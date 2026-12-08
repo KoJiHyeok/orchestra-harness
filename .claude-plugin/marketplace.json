@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "orchestra-harness",
-  "description": "프로젝트를 시작하는 방식(묻기 → 짜기 → 나누기 → 돌리기 → 넘기기)을 담은 Claude Code 플러그인.",
+  "description": "프로젝트를 시작해 에이전트가 계속 도는 루프 위에 올려놓는 Claude Code 플러그인.",
   "owner": {
     "name": "KoJiHyeok",
     "url": "https://github.com/KoJiHyeok"
@@ -10,8 +10,8 @@
     {
       "name": "orchestra-harness",
       "source": "./",
-      "description": "프로젝트 시작 하네스: 스킬 6개(start·interview·plan·roles·round·handoff), 역할 에이전트 5개, git 일괄 스테이징 가드 훅 1개.",
-      "version": "0.1.0",
+      "description": "루프 하네스: 스킬 7개(start·interview·plan·roles·loop·lap·handoff), 역할 에이전트 5개, 예약 실행 스크립트, git 일괄 스테이징 가드 훅 1개.",
+      "version": "0.2.0",
       "author": {
         "name": "KoJiHyeok",
         "url": "https://github.com/KoJiHyeok"
@@ -21,6 +21,8 @@
         "workflow",
         "orchestration",
         "subagents",
+        "loop-engineering",
+        "automation",
         "planning",
         "korean"
       ]

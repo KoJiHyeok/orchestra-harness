@@ -3,7 +3,7 @@
 #
 # 사용:  bash pane.sh <role> <brief.md> [model] [effort]
 #   role    에이전트 이름. 같은 에이전트를 여러 개 띄울 때는 'judge.b' 처럼 '.' 뒤에 구분자를 붙인다.
-#   brief   프로젝트 폴더 기준 상대 경로 (예: briefs/maker-v1.md). 경로는 영문·숫자로 둔다.
+#   brief   프로젝트 폴더 기준 상대 경로 (예: briefs/T-001-maker.md). 경로는 영문·숫자로 둔다.
 #   model   sonnet · opus 등 (생략하면 에이전트 정의를 따름)
 #   effort  low · medium · high 등 (생략하면 에이전트 정의를 따름)
 #
