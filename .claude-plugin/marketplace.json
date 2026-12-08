@@ -10,7 +10,7 @@
     {
       "name": "orchestra-harness",
       "source": "./",
-      "description": "루프 하네스: 스킬 7개(start·interview·plan·roles·loop·lap·handoff), 역할 에이전트 5개, 예약 실행 스크립트, git 일괄 스테이징 가드 훅 1개.",
+      "description": "Loop harness for Claude Code: 7 skills (start·interview·plan·roles·loop·lap·handoff), 5 role agents, a scheduled-run script, and a git bulk-staging guard hook. 스킬과 템플릿은 한국어.",
       "version": "0.2.0",
       "author": {
         "name": "KoJiHyeok",

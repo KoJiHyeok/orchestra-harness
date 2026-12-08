@@ -1,7 +1,7 @@
 {
   "name": "orchestra-harness",
   "version": "0.2.0",
-  "description": "프로젝트를 시작해 에이전트가 계속 도는 루프 위에 올려놓는 하네스. 세우기(묻기 → 짜기 → 나누기 → 루프 세우기) 한 번, 돌기(작업 고르기 → 만들기 → 검증 → 기록 → 기준 갱신 → 다음 작업) 계속. 메인 세션은 지휘만 하고, 만드는 일과 검증은 서로 다른 에이전트가 한다.",
+  "description": "Start a project, then put it on a loop that agents keep running: set up once, then lap after lap (pick a task → make → verify by a different agent → log → grow the rubric). 프로젝트를 시작해 에이전트가 계속 도는 루프 위에 올려놓는 하네스. 스킬과 템플릿은 한국어.",
   "author": {
     "name": "KoJiHyeok",
     "url": "https://github.com/KoJiHyeok"
@@ -18,5 +18,8 @@
     "planning",
     "harness",
     "korean"
-  ]
+  ],
+  "network": {
+    "hosts": []
+  }
 }
