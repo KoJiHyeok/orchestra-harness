@@ -1,0 +1,5 @@
+.DS_Store
+*.prompt.txt
+*.last.md
+node_modules/
+.claude/settings.local.json

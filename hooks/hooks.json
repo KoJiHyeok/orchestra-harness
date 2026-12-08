@@ -1,0 +1,17 @@
+{
+  "description": "대상 리포를 밝히지 않은 git 일괄 스테이징(add -A, add ., commit -a)을 막는다. 끄려면 ORCHESTRA_GIT_GUARD=off",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v node >/dev/null 2>&1 || exit 0; node \"${CLAUDE_PLUGIN_ROOT}/hooks/git-add-guard.js\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
