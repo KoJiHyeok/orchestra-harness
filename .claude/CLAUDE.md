@@ -34,6 +34,7 @@
 - 동작이 바뀌면 `plugin.json`과 `marketplace.json`의 `version`을 함께 올린다.
 - `README.en.md`는 한국어 README의 줄인 판이다. 수·이름·확인한 것이 바뀌면 같이 고친다.
 - `.claude-plugin/icon.png`은 플러그인 디렉터리에 처음 저장할 때 한 번만 쓰인다. 나중에 바꿔도 목록 아이콘은 바뀌지 않는다.
+- **플러그인 디렉터리(claude.ai/directory)에는 지금 구성으로 올릴 수 없다**(2026-12-08 포털 검증). 인증(Verified)되지 않은 계정은 명령 훅, 허용 목록 밖의 파일(스크립트, `CLAUDE.md` 등), `plugin.json`의 모르는 필드가 차단된다. 로컬 `validate`가 권하는 `network.hosts`도 포털에서는 차단이라 넣지 않는다. 올리려면 스킬과 에이전트만 든 폴더를 따로 두거나 인증을 받아야 한다. 배포는 이 리포의 마켓플레이스(`marketplace.json`)로 한다.
 - 모든 사용자에게 해당하는 교훈만 `skills/plan/templates/PLAN.md`의 "운영 규칙" 표에 넣는다. 개인의 교훈은 각자의 `~/.claude/orchestra-harness/rules.md`에 쌓인다.
 - 승인 지점(★)은 둘이다: 방향 합의 · 구조와 루프 승인. 도는 동안은 큐의 `PROPOSED`·`BLOCKED`가 문이다. 문서 어디서든 이 수와 이름을 맞춘다.
 - 루프가 서는 것은 둘뿐이다: `loop/STOP`, 돌 수 있는 `READY` 없음. `BLOCKED`는 알리는 것이지 서는 조건이 아니다.
