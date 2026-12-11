@@ -195,3 +195,25 @@ bash <플러그인 폴더>/scripts/pane.sh <role> <brief.md> [model] [effort]
 | `PANE_DRY_RUN=1` | 실행할 명령만 출력 | — |
 
 codex 엔진에서는 에이전트 정의의 본문을 브리프 앞에 붙여 넘긴다. 이때 브리프 옆에 `<brief>.prompt.txt`와 `<brief>.last.md`가 생기므로 프로젝트의 `.gitignore`에 넣어 둔다. codex 엔진은 이 리포에서 실제로 돌려 확인하지 않았다.
+
+## 다른 계열 모델 검증자 (agy)
+
+pane 없이 돈다. 오래 걸려도 지켜볼 것이 없는 검증·심사에 쓴다.
+
+```bash
+bash <플러그인 폴더>/scripts/cross-review.sh <role> <brief.md> <reviews/...md> [model] [effort]
+```
+
+- 기본 모델 `gemini-4-neon`, 기본 `--mode plan`(읽기 전용). 모델은 파일을 쓰지 않고, 마지막 응답을 스크립트가 산출 경로에 쓴다. 산출 경로가 이미 있으면 덮어쓰지 않는다.
+- 역할 정의는 프로젝트의 `.claude/agents/<role>.md`를 먼저, 없으면 플러그인의 `agents/`를 찾는다. `judge-b`·`judge.b`는 `judge`로 찾는다.
+- 종료코드: 0 성공 · 1 사용법 · 2 모델 호출 실패 → 같은 브리프로 서브에이전트.
+
+| 환경변수 | 뜻 | 기본값 |
+|---|---|---|
+| `CROSS_ROOT` | 프로젝트 폴더 | 현재 폴더 |
+| `CROSS_MODEL` | 모델 | `gemini-4-neon` |
+| `CROSS_MODE` | `agy --mode` | `plan` |
+| `CROSS_TIMEOUT` | `agy --print-timeout` | `20m` |
+| `CROSS_DRY_RUN=1` | 넘길 프롬프트만 출력 | — |
+
+만드는 역할에 쓰지 않는 이유: 사고 수준이 높으면 첫 응답까지 오래 걸리고 도는 동안 진행이 보이지 않는다. 반대로 결과만 받으면 되는 대조·심사에는 이 단점이 문제가 되지 않는다.

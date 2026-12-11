@@ -11,7 +11,7 @@
       "name": "orchestra-harness",
       "source": "./",
       "description": "Loop harness for Claude Code: 7 skills (start·interview·plan·roles·loop·lap·handoff), 5 role agents, a scheduled-run script, and a git bulk-staging guard hook. 스킬과 템플릿은 한국어.",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "author": {
         "name": "KoJiHyeok",
         "url": "https://github.com/KoJiHyeok"

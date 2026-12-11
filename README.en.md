@@ -5,7 +5,7 @@
 > **Start a project, then put it on a loop that agents keep running.**
 > The main session only conducts. Making and verifying are done by different agents, and when one lap ends the next one starts.
 
-A Claude Code plugin · 7 skills · 5 role agents · 1 hook · MIT
+A Claude Code plugin · 7 skills · 5 role agents · 2 hooks · MIT
 
 The destination is not a single deliverable. It is a **loop that keeps turning**: the working assumption is that results are limited less by the model than by how fast one lap goes around.
 
@@ -65,11 +65,13 @@ Then, in an empty folder: `/orchestra-harness:start`
 - **A PreToolUse hook on every Bash call** (`hooks/git-add-guard.js`, needs Node.js). It blocks bulk staging that does not name its target repository: `git add -A`, `git add .`, `git commit -a`. `git -C /absolute/path add -A` and explicit file paths pass. Turn it off with `ORCHESTRA_GIT_GUARD=off` in the environment Claude Code starts from.
 - **`scripts/tick.sh`** runs only if you schedule it yourself. It calls `claude -p "/orchestra-harness:lap"` in the project folder you pass, with a lock, a time limit and an optional daily cap.
 - **`scripts/pane.sh`** runs only if you use [herdr](https://herdr.dev) panes.
-- The plugin's own code makes no network requests and changes no permission settings. The `researcher` and `fact-checker` agents use Claude Code's web search and fetch tools when a task asks for sources.
+- **A PreToolUse hook on Agent calls** (`hooks/cross-model-nudge.js`). When the Antigravity CLI (`agy`) is on PATH and a verifier or judge agent is being launched, it adds a note asking the orchestrator to give one verifier seat to a different model family. It never blocks. Turn it off with `ORCHESTRA_CROSS_NUDGE=off`.
+- **`scripts/cross-review.sh`** runs only when the orchestrator calls it. It sends a brief to Gemini 4 Neon via `agy -p` in read-only mode and writes the model's final answer to the review file; exit code 2 on quota, auth or timeout failures. The brief and any project files the model reads leave your machine. Check that your subscription terms allow this kind of automated use.
+- Apart from those two, the plugin's own code makes no network requests and changes no permission settings. The `researcher` and `fact-checker` agents use Claude Code's web search and fetch tools when a task asks for sources.
 
 ## What has and has not been verified
 
-Verified on macOS with Claude Code 2.1.337: `claude plugin validate --strict`, 93 hook tests, `tick.sh` against a stub `claude` (stop file, time window, blocked dependencies, daily cap, stale lock, timeout), and unattended laps on two toy projects, where the loop passed a task, raised its own rubric to v2, recovered an interrupted task, and left a publish task `BLOCKED` without pushing.
+Verified on macOS with Claude Code 2.1.337: `claude plugin validate --strict`, 93 guard-hook tests, 15 nudge-hook tests, one `cross-review.sh` fact-check on a toy project (Gemini 4 Neon caught a wrong row count), `tick.sh` against a stub `claude` (stop file, time window, blocked dependencies, daily cap, stale lock, timeout), and unattended laps on two toy projects, where the loop passed a task, raised its own rubric to v2, recovered an interrupted task, and left a publish task `BLOCKED` without pushing.
 
 Not verified yet: the setup skills run end to end (the toy projects were filled in by hand), the repair round after `FIX`, a real cron job over several days, a closed-permission environment, Linux and Windows. **No real project has been run from start to finish with this plugin yet.** Details and the lessons behind each rule are in [docs/case-study.md](docs/case-study.md) (Korean).
 

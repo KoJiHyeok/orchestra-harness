@@ -1,6 +1,6 @@
 {
   "name": "orchestra-harness",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Start a project, then put it on a loop that agents keep running: set up once, then lap after lap (pick a task → make → verify by a different agent → log → grow the rubric). 프로젝트를 시작해 에이전트가 계속 도는 루프 위에 올려놓는 하네스. 스킬과 템플릿은 한국어.",
   "author": {
     "name": "KoJiHyeok",

@@ -11,6 +11,7 @@
    ```bash
    claude plugin validate --strict .
    bash tests/git-add-guard.test.sh
+   bash tests/cross-model-nudge.test.sh
    ```
 5. git은 `git -C <이 폴더의 절대 경로>`로 대상을 밝히고, 바꾼 파일만 스테이징한다. (이 리포의 훅이 막는 바로 그것이다)
 6. 가드 훅을 고치면 `tests/git-add-guard.test.sh`에 막아야 할 입력과 통과해야 할 입력을 함께 더한다.
@@ -22,8 +23,8 @@
 | `.claude/CLAUDE.md` | 이 파일. 플러그인 루트에 두면 `validate --strict`가 경고를 낸다 |
 | `skills/<이름>/SKILL.md` | 스킬 7개: `start` `interview` `plan` `roles` `loop` `lap` `handoff`. 템플릿은 각 스킬의 `templates/` |
 | `agents/*.md` | 역할 에이전트 5개 |
-| `hooks/` | `hooks.json` + `git-add-guard.js` |
-| `scripts/` | `tick.sh`(예약 실행. 프로젝트의 `loop/tick.sh`로 복사해 쓴다) · `pane.sh`(herdr) · `wait-quiet.sh` |
+| `hooks/` | `hooks.json` + `git-add-guard.js` + `cross-model-nudge.js`(검증 에이전트를 띄울 때 다른 계열 모델 검증자를 알림) |
+| `scripts/` | `tick.sh`(예약 실행. 프로젝트의 `loop/tick.sh`로 복사해 쓴다) · `pane.sh`(herdr) · `wait-quiet.sh` · `cross-review.sh`(agy로 다른 계열 모델 검증자) |
 | `docs/` | 흐름 상세 · 실제 기록 |
 
 ## 고칠 때

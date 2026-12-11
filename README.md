@@ -3,7 +3,7 @@
 > **프로젝트를 시작해서, 에이전트가 계속 도는 루프 위에 올려놓는다.**
 > 메인 세션은 지휘만 한다. 만드는 일과 검증하는 일은 서로 다른 에이전트가 맡고, 한 바퀴가 끝나면 다음 바퀴가 돈다.
 
-Claude Code 플러그인 · 스킬 7개 · 역할 에이전트 5개 · 훅 1개 · MIT · [English](README.en.md)
+Claude Code 플러그인 · 스킬 7개 · 역할 에이전트 5개 · 훅 2개 · MIT · [English](README.en.md)
 
 하네스는 에이전트가 일하는 순서와 멈출 곳을 정해 둔 틀이다. 이 플러그인의 도착점은 산출물 하나가 아니라 **돌아가는 루프**다. 성과의 한계는 모델보다 한 바퀴가 도는 속도에서 정해진다고 보기 때문이다.
 
@@ -162,7 +162,7 @@ deps: T-002
 /plugin install orchestra-harness@orchestra-harness
 ```
 
-> **설치하면 바뀌는 것 하나.** 이 플러그인을 켠 세션의 모든 Bash 호출에 git 가드 훅이 붙는다. 에이전트가 치는 `git add .`가 막힌다. 이유와 끄는 법은 아래 [훅](#훅-1개--git-add-guard)에 있다.
+> **설치하면 바뀌는 것 하나.** 이 플러그인을 켠 세션의 모든 Bash 호출에 git 가드 훅이 붙는다. 에이전트가 치는 `git add .`가 막힌다. 이유와 끄는 법은 아래 [훅](#훅--git-add-guard)에 있다.
 
 | 필요한 것 | 어디에 쓰나 | 없으면 |
 |---|---|---|
@@ -170,13 +170,16 @@ deps: T-002
 | Node.js | git 가드 훅 | 훅만 조용히 건너뛴다 |
 | [herdr](https://herdr.dev) + python3 | 플러그인의 `scripts/pane.sh` (pane 병렬) | 서브에이전트 방식만 쓴다 |
 | jq | 가드 훅 테스트를 직접 돌릴 때 | 테스트만 못 돌린다 |
+| Antigravity CLI(`agy`, 로그인) + python3 | `scripts/cross-review.sh` (다른 계열 모델 검증자) | 검증자를 모두 Claude로 둔다. 알림 훅도 조용하다 |
 
 ### 이 플러그인이 내 기기에서 실행하는 것
 
 - **모든 Bash 호출 앞의 훅** `hooks/git-add-guard.js`(Node.js 필요). 대상 리포를 밝히지 않은 일괄 스테이징만 막는다.
 - **`scripts/tick.sh`** 는 사용자가 직접 예약했을 때만 돈다. 넘겨받은 프로젝트 폴더에서 `claude -p "/orchestra-harness:lap"`을 부른다.
 - **`scripts/pane.sh`** 는 herdr pane을 쓸 때만 돈다.
-- 플러그인 자체의 코드는 네트워크에 접속하지 않고 권한 설정을 바꾸지 않는다. `researcher`와 `fact-checker`는 출처가 필요한 작업에서 Claude Code의 웹 검색·열기 도구를 쓴다.
+- **Agent 호출 앞의 훅** `hooks/cross-model-nudge.js`. `agy`가 있고 검증·심사 에이전트를 띄울 때만 orchestrator에게 한 문단을 덧붙인다. 막지 않는다.
+- **`scripts/cross-review.sh`** 는 orchestrator가 부를 때만 돈다. `agy -p`로 브리프를 Google의 모델에 보낸다(브리프와 모델이 읽은 프로젝트 파일이 바깥으로 나간다). 구독 약관이 이런 자동 호출을 허용하는지는 각자 확인한다.
+- 이 둘을 빼면 플러그인 자체의 코드는 네트워크에 접속하지 않고 권한 설정을 바꾸지 않는다. `researcher`와 `fact-checker`는 출처가 필요한 작업에서 Claude Code의 웹 검색·열기 도구를 쓴다.
 
 ## 처음 써 보기
 
@@ -217,7 +220,7 @@ deps: T-002
 | `reviewer` | 평가 기준(`loop/rubric.md`)으로 점검 → `VERDICT` | 메인을 따름 |
 | `judge` | (선택) 내부 자료 없이 결과물만 보고 바깥 평가자의 눈으로 채점·반론 | 메인을 따름 |
 
-판정하는 역할은 메인 세션의 모델을 따른다. 그래서 메인을 가장 강한 모델로 두기를 권한다. 다른 계열의 모델을 쓸 수 있으면 검증에 섞는다(`pane.sh`의 `PANE_ENGINE=codex`). 같은 모델은 같은 곳을 놓친다.
+판정하는 역할은 메인 세션의 모델을 따른다. 그래서 메인을 가장 강한 모델로 두기를 권한다. 다른 계열의 모델을 쓸 수 있으면 검증에 섞는다. 같은 모델은 같은 곳을 놓친다. `agy`가 있으면 검증자 한 자리를 Gemini 4 Neon으로 둔다: `bash scripts/cross-review.sh <역할> <브리프> <산출 경로>`. 모델에게 쓰기 권한을 주지 않고(`--mode plan`), 마지막 응답을 스크립트가 결과 파일로 쓴다. 실패(한도·인증·시간 초과)하면 종료코드 2를 내고 파일을 만들지 않는다. 그때는 같은 브리프로 서브에이전트를 돌린다. Codex를 쓰려면 `pane.sh`의 `PANE_ENGINE=codex`.
 
 `judge`는 바깥에 평가자가 있는 일(심사, 사용자 평가)에서만 쓴다. 산출물만 주고 다른 자료를 읽지 말라고 지시하는 방식이고, 파일 접근을 막는 장치는 아니다. 그 점수는 통과 판정에 넣지 않고, 바퀴 사이의 변화와 깎인 이유만 다음 작업을 정하는 데 쓴다.
 
@@ -234,7 +237,7 @@ deps: T-002
 
 어느 쪽이든 같은 브리프 파일을 읽는다. 실행 방식을 바꿔도 지시는 그대로다.
 
-### 훅 1개 — `git-add-guard`
+### 훅 — `git-add-guard`
 
 대상 리포를 밝히지 않은 일괄 스테이징을 실행 전에 막는다. 사람 없이 도는 루프일수록 이런 실수를 지침이 아니라 장치로 막아야 한다.
 
@@ -252,6 +255,13 @@ git add -n .                    ✓ 올리지 않는 미리 보기
 - **끄는 법:** Claude Code를 띄우기 전 셸에서 `export ORCHESTRA_GIT_GUARD=off` 하거나 `settings.json`의 `env`에 넣는다. 명령 앞에 붙이는 것으로는 꺼지지 않는다. 명령 한 줄로는 꺼지지 않게 한 것이다.
 - **한계:** 실수를 막는 장치이지 보안 경계가 아니다. 변수(`$A`), git 별칭, `xargs`로 넘긴 인자는 보지 못한다.
 - **테스트:** `bash tests/git-add-guard.test.sh` (93건)
+
+### 훅 — `cross-model-nudge`
+
+검증·심사 역할(`fact-checker` `reviewer` `judge`, 또는 설명에 검증·심사·리뷰가 든 에이전트)을 띄울 때, `agy`가 PATH에 있으면 "검증자 한 자리를 다른 계열 모델로 채우라"는 문단을 orchestrator의 맥락에 덧붙인다. 역할표를 짤 때 정한 배치를 바퀴마다 잊지 않게 하는 장치다. 이미 프롬프트가 `cross-review.sh`를 부르고 있으면 조용하다.
+
+- **끄는 법:** Claude Code를 띄우기 전 환경에 `ORCHESTRA_CROSS_NUDGE=off`.
+- **테스트:** `bash tests/cross-model-nudge.test.sh` (15건)
 
 ---
 
@@ -314,7 +324,8 @@ my-project/
 macOS · Claude Code 2.1.337 · Node 26 · bash 3.2.
 
 - `claude plugin validate --strict` 통과
-- 가드 훅 테스트 93건 통과
+- 가드 훅 테스트 93건 통과, 다른 계열 알림 훅 테스트 15건 통과
+- `scripts/cross-review.sh`로 작은 시험 프로젝트의 사실 대조를 Gemini 4 Neon에 맡겨 틀린 주장을 `FIX`로 잡은 것(31초), 덮어쓰기 거부, 없는 모델 이름일 때 종료코드 2와 파일 미생성
 - 새 세션에서 스킬 7개와 에이전트 5개가 이름대로 보이는 것
 - `scripts/pane.sh`로 herdr pane에 `maker`를 띄워 브리프대로 파일을 쓰는 것 (v0.1 때)
 - `scripts/tick.sh`: 가짜 `claude`를 두고 멈춤·시간대(잘못된 값 포함)·의존 작업에 막힌 큐·하루 상한·잠금 넘겨받기·시간 제한·강제 종료 때의 정리

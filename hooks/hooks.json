@@ -1,5 +1,5 @@
 {
-  "description": "대상 리포를 밝히지 않은 git 일괄 스테이징(add -A, add ., commit -a)을 막는다. 끄려면 ORCHESTRA_GIT_GUARD=off",
+  "description": "대상 리포를 밝히지 않은 git 일괄 스테이징(add -A, add ., commit -a)을 막는다(끄기 ORCHESTRA_GIT_GUARD=off). 검증·심사 에이전트를 띄울 때 agy가 있으면 다른 계열 모델 검증자를 같이 두라고 알린다(끄기 ORCHESTRA_CROSS_NUDGE=off).",
   "hooks": {
     "PreToolUse": [
       {
@@ -8,6 +8,16 @@
           {
             "type": "command",
             "command": "command -v node >/dev/null 2>&1 || exit 0; node \"${CLAUDE_PLUGIN_ROOT}/hooks/git-add-guard.js\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v node >/dev/null 2>&1 || exit 0; node \"${CLAUDE_PLUGIN_ROOT}/hooks/cross-model-nudge.js\"",
             "timeout": 5
           }
         ]
